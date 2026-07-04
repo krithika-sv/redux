@@ -11,7 +11,6 @@ function Cart() {
   const userCart = useSelector(state => state.cartReducer)
   console.log("userCart - new", userCart)
 
-
   // const sum = userCart.length > 0 ? userCart.reduce((a, b) => (a + b.totalPrice, 0)) : 0
   const sum = userCart.reduce(
     (acc, item) => acc + item.totalPrice,
@@ -20,7 +19,6 @@ function Cart() {
 
   console.log("sum1", sum)
   const dispatch = useDispatch()
-
 
   const handleDecrement = (product) => {
     if (product.quantity > 1) {
@@ -37,9 +35,7 @@ function Cart() {
   }
   return (
     <> <Header />
-
-      <div style={{height:"60vh"}} className='container mt-5'><h1 className='mt-5'> Cart Summary</h1>
-
+      <div style={{ height: "60vh" }} className='container mt-5'><h1 className='mt-5'> Cart Summary</h1>
         {userCart.length >= 1 ? <div className='row mt-3 '>
           <div className='col-8 rounded shadow-lg'>
             <table className='table'>
@@ -70,9 +66,7 @@ function Cart() {
                     </tr>
                   ))
                 }
-
               </tbody>
-
             </table>
 
             <div className='p-3 d-flex justify-content-end gap-4'>
@@ -83,7 +77,7 @@ function Cart() {
           </div>
           <div className='col-1 '></div>
           <div className='col-3 shadow-lg rounded p-3'>
-            <h3>Total amount : <span className='text-success'>{"₹"+sum.toFixed(2)}</span>  </h3>
+            <h3>Total amount : <span className='text-success'>{"₹" + sum.toFixed(2)}</span>  </h3>
             <h3>Total no: of Products : <span className='text-success'>{userCart?.length}</span>  </h3>
             <hr />
             <button style={{ width: "100%" }} className='btn btn-success ' onClick={checkOut}>Checkout</button>

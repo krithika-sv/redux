@@ -24,17 +24,13 @@ function Home() {
         <>
             <Header />
             <div className='row container-fluid my-3'>
-
-
                 {
                     loading ? <div className='text-center fs-3 fw-bolder'>Loading.....</div> :
-
-
                         allProducts?.map((item, index) => (< div
                             key={index}
-                            className='col-3 px-3'>
+                            className='col-sm-12 col-md-6 col-lg-3 px-3'>
                             <Card style={{ width: '100%' }}>
-                                <Card.Img variant="top" src={item.thumbnail} />
+                                <Card.Img className='img-fluid' variant="top" src={item.thumbnail} />
                                 <Card.Body className=''>
                                     <Card.Title className='text-center'>{item.title}</Card.Title>
                                     <div className='d-flex justify-content-center' >
@@ -43,13 +39,7 @@ function Home() {
                                 </Card.Body>
                             </Card>
                         </div>))
-
-
                 }
-
-
-
-
             </div >
             <Footer />
         </>

@@ -37,12 +37,11 @@ function ViewProduct() {
     <>
 
       <Header />
-
       <div>
         <div className='row mt-5'>
           <div className='col-1 p-3 mt-3'></div>
-          <div className='col-4 d-flex justify-content-center flex-column align-items-center'>
-            <img width={"500px"} src={product?.thumbnail} alt="" />
+          <div className='col-12 col-sm-6 col-md-4 d-flex justify-content-center flex-column align-items-center'>
+            <img className='img-fluid' width={"500px"} src={product?.thumbnail} alt="" />
 
             <div className='d-flex gap-3'>
               <button className='btn btn-outline-primary' onClick={handleAddToWishList}>Add to Wishlist</button>
@@ -62,7 +61,6 @@ function ViewProduct() {
               <p><span className='fw-bold'>Collins : </span>would not recommendec</p>
               <p><span className='fw-bold'>Rating : </span>3</p>
             </div> */}
-
             {
               product?.reviews?.map((review, index) => (
                 <div className='rounded shadow p-2 mt-3'>
@@ -80,7 +78,6 @@ function ViewProduct() {
               ))
             }
           </div>
-
           <div className='col-1 p-3 mt-3'></div>
         </div>
       </div>
